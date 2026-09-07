@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>勇子科技 - 专业手机商城</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>勇子科技</h1>
+                <p>专业手机商城</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#products">产品</a></li>
+                <li><a href="#funny">黑科技</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 顶部横幅 -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>品质手机 专业服务</h2>
+            <p>华为、荣耀、OPPO等品牌 优惠价格 正品保证</p>
+            <button class="cta-btn" onclick="document.getElementById('products').scrollIntoView()">立即选购</button>
+        </div>
+    </section>
+
+    <!-- 产品分类和搜索 -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2>热销产品</h2>
+            
+            <!-- 搜索和筛选 -->
+            <div class="filter-box">
+                <input type="text" id="searchInput" placeholder="搜索手机型号..." class="search-input">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">全部</button>
+                    <button class="filter-btn" data-filter="huawei">华为</button>
+                    <button class="filter-btn" data-filter="honor">荣耀</button>
+                    <button class="filter-btn" data-filter="oppo">OPPO</button>
+                    <button class="filter-btn" data-filter="other">其他品牌</button>
+                </div>
+            </div>
+
+            <!-- 产品网格 -->
+            <div class="products-grid" id="productsGrid">
+                <!-- 产品卡片将由JavaScript生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 黑科技笑话板块 -->
+    <section id="funny" class="funny-section">
+        <div class="container">
+            <h2>黑科技趣事</h2>
+            <div class="funny-grid">
+                <!-- 笑话卡片 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 每日报价 -->
+    <section class="quote-section">
+        <div class="container">
+            <h2>每日热报</h2>
+            <div class="quote-box">
+                <p>📱 最新报价每日更新</p>
+                <p>💰 华为 Mate80 系列：¥4200起</p>
+                <p>🎁 荣耀 Magic8 系列：¥5100起</p>
+                <p>⚡ OPPO A6 系列：¥1100起</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>联系我们</h2>
+            <div class="contact-info">
+                <div class="contact-card">
+                    <h3>📞 电话</h3>
+                    <p>13355044662</p>
+                </div>
+                <div class="contact-card">
+                    <h3>💬 微信</h3>
+                    <p>271590876</p>
+                </div>
+                <div class="contact-card">
+                    <h3>🏢 公司</h3>
+                    <p>勇子科技</p>
+                </div>
+            </div>
+            
+            <!-- 在线留言 -->
+            <div class="message-form">
+                <h3>在线咨询</h3>
+                <form id="contactForm">
+                    <input type="text" placeholder="您的名字" required>
+                    <input type="email" placeholder="您的邮箱" required>
+                    <input type="tel" placeholder="您的电话" required>
+                    <textarea placeholder="您的需求..." rows="4" required></textarea>
+                    <button type="submit" class="submit-btn">提交咨询</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>&copy; 2024 勇子科技 | 专业手机商城 | 正品保证</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
