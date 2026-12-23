@@ -3,78 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>勇子科技 - 专业手机商城</title>
+    <title>勇子科技 - 专业手机商城 · 全店可办国补</title>
+    <meta name="description" content="勇子科技手机报价单，全店 1428 款机型配件，本店可办理国家补贴，电话 13355044662，微信 271590876。">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- 导航栏 -->
+    <!-- 顶部导航 -->
     <nav class="navbar">
         <div class="container">
             <div class="logo">
                 <h1>勇子科技</h1>
-                <p>专业手机商城</p>
+                <p>专业手机商城 · 报价单</p>
             </div>
             <ul class="nav-links">
-                <li><a href="#home">首页</a></li>
-                <li><a href="#products">产品</a></li>
-                <li><a href="#funny">黑科技</a></li>
+                <li><a href="#products">全部报价</a></li>
                 <li><a href="#contact">联系我们</a></li>
             </ul>
         </div>
     </nav>
 
+    <!-- 国补横幅 -->
+    <section class="subsidy-banner">
+        <div class="container">
+            <div class="subsidy-tag">本店可办理国家补贴</div>
+            <h2>买手机可享国补 · 15% 立减最高 500 元</h2>
+            <p>单价 6000 元以内机型适用 · 每人每类限 1 件 · 具体补贴资格与到手价以门店核验为准</p>
+        </div>
+    </section>
+
     <!-- 顶部横幅 -->
     <section id="home" class="hero">
         <div class="hero-content">
             <h2>品质手机 专业服务</h2>
-            <p>华为、荣耀、OPPO等品牌 优惠价格 正品保证</p>
-            <button class="cta-btn" onclick="document.getElementById('products').scrollIntoView()">立即选购</button>
+            <p>华为 · 苹果 · 荣耀 · OPPO · VIVO · 小米 · 三星 · 大疆　全店 <strong id="totalCount">1428</strong> 款</p>
+            <button class="cta-btn" type="button" onclick="document.getElementById('products').scrollIntoView()">查看全部报价</button>
         </div>
     </section>
 
-    <!-- 产品分类和搜索 -->
+    <!-- 产品列表 -->
     <section id="products" class="products-section">
         <div class="container">
-            <h2>热销产品</h2>
-            
-            <!-- 搜索和筛选 -->
+            <h2>今日报价 <span class="quote-date" id="quoteDate">2026-12-23</span></h2>
+
             <div class="filter-box">
-                <input type="text" id="searchInput" placeholder="搜索手机型号..." class="search-input">
-                <div class="filter-buttons">
-                    <button class="filter-btn active" data-filter="all">全部</button>
-                    <button class="filter-btn" data-filter="huawei">华为</button>
-                    <button class="filter-btn" data-filter="honor">荣耀</button>
-                    <button class="filter-btn" data-filter="oppo">OPPO</button>
-                    <button class="filter-btn" data-filter="other">其他品牌</button>
+                <input type="text" id="searchInput" placeholder="搜型号、容量、颜色，如 Mate80 / 16+512 / 玄武黑" class="search-input">
+                <div class="filter-buttons" id="brandButtons"></div>
+                <div class="sub-filter">
+                    <select id="priceRange" class="select-box">
+                        <option value="all">全部价格</option>
+                        <option value="0-999">999 元以下</option>
+                        <option value="1000-1999">1000–1999 元</option>
+                        <option value="2000-2999">2000–2999 元</option>
+                        <option value="3000-3999">3000–3999 元</option>
+                        <option value="4000-5999">4000–5999 元</option>
+                        <option value="6000-99999">6000 元以上</option>
+                    </select>
+                    <select id="sortBy" class="select-box">
+                        <option value="default">默认排序</option>
+                        <option value="asc">价格从低到高</option>
+                        <option value="desc">价格从高到低</option>
+                    </select>
+                    <span class="result-count" id="resultCount"></span>
                 </div>
             </div>
 
-            <!-- 产品网格 -->
-            <div class="products-grid" id="productsGrid">
-                <!-- 产品卡片将由JavaScript生成 -->
-            </div>
-        </div>
-    </section>
-
-    <!-- 黑科技笑话板块 -->
-    <section id="funny" class="funny-section">
-        <div class="container">
-            <h2>黑科技趣事</h2>
-            <div class="funny-grid">
-                <!-- 笑话卡片 -->
-            </div>
-        </div>
-    </section>
-
-    <!-- 每日报价 -->
-    <section class="quote-section">
-        <div class="container">
-            <h2>每日热报</h2>
-            <div class="quote-box">
-                <p>📱 最新报价每日更新</p>
-                <p>💰 华为 Mate80 系列：¥4200起</p>
-                <p>🎁 荣耀 Magic8 系列：¥5100起</p>
-                <p>⚡ OPPO A6 系列：¥1100起</p>
+            <div class="products-grid" id="productsGrid"></div>
+            <div class="load-more-wrap">
+                <button type="button" class="load-more-btn" id="loadMoreBtn">加载更多</button>
             </div>
         </div>
     </section>
@@ -82,40 +77,37 @@
     <!-- 联系我们 -->
     <section id="contact" class="contact-section">
         <div class="container">
-            <h2>联系我们</h2>
+            <h2>联系我们 · 询价下单</h2>
             <div class="contact-info">
-                <div class="contact-card">
-                    <h3>📞 电话</h3>
+                <a class="contact-card" href="tel:13355044662">
+                    <h3>电话</h3>
                     <p>13355044662</p>
-                </div>
-                <div class="contact-card">
-                    <h3>💬 微信</h3>
+                    <span>点击直接拨号</span>
+                </a>
+                <div class="contact-card" id="copyWechat">
+                    <h3>微信</h3>
                     <p>271590876</p>
+                    <span>点击复制微信号</span>
                 </div>
                 <div class="contact-card">
-                    <h3>🏢 公司</h3>
+                    <h3>门店</h3>
                     <p>勇子科技</p>
+                    <span>本店可办理国家补贴</span>
                 </div>
             </div>
-            
-            <!-- 在线留言 -->
-            <div class="message-form">
-                <h3>在线咨询</h3>
-                <form id="contactForm">
-                    <input type="text" placeholder="您的名字" required>
-                    <input type="email" placeholder="您的邮箱" required>
-                    <input type="tel" placeholder="您的电话" required>
-                    <textarea placeholder="您的需求..." rows="4" required></textarea>
-                    <button type="submit" class="submit-btn">提交咨询</button>
-                </form>
-            </div>
+            <p class="disclaimer">报价为门店当日行情参考，价格随市场波动，以电话／微信确认的当天实价为准；国补资格及到手价以门店核验为准。</p>
         </div>
     </section>
 
-    <!-- 页脚 -->
     <footer class="footer">
-        <p>&copy; 2024 勇子科技 | 专业手机商城 | 正品保证</p>
+        <p>&copy; 2026 勇子科技 | 专业手机商城 | 报价更新 2026-12-23</p>
     </footer>
+
+    <!-- 手机端固定联系条 -->
+    <div class="sticky-bar">
+        <a class="sticky-btn call" href="tel:13355044662">一键拨号</a>
+        <button class="sticky-btn wx" type="button" id="copyWechat2">复制微信</button>
+    </div>
 
     <script src="data.js"></script>
     <script src="script.js"></script>

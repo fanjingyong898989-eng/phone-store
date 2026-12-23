@@ -578,3 +578,185 @@ body {
         width: 100%;
     }
 }
+
+/* ===== 国补横幅 ===== */
+.subsidy-banner {
+    background: linear-gradient(135deg, #d81b34 0%, #a80c24 100%);
+    color: #fff;
+    padding: 18px 20px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(168, 12, 36, .22);
+}
+.subsidy-tag {
+    display: inline-block;
+    background: #ffd54f;
+    color: #8a0014;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    letter-spacing: .5px;
+}
+.subsidy-banner h2 {
+    font-size: 21px;
+    margin: 4px 0 6px;
+    font-weight: 800;
+}
+.subsidy-banner p {
+    font-size: 12px;
+    opacity: .92;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.quote-date {
+    font-size: 14px;
+    font-weight: normal;
+    color: #888;
+    margin-left: 8px;
+}
+
+/* ===== 筛选区 ===== */
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+.filter-btn {
+    padding: 7px 13px;
+    border: 1px solid #d8dce6;
+    background: #fff;
+    border-radius: 18px;
+    font-size: 13px;
+    cursor: pointer;
+    color: #444;
+    transition: all .2s;
+}
+.filter-btn:hover { border-color: #667eea; color: #667eea; }
+.filter-btn.active {
+    background: #667eea;
+    border-color: #667eea;
+    color: #fff;
+    font-weight: bold;
+}
+.sub-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+.select-box {
+    padding: 8px 10px;
+    border: 1px solid #d8dce6;
+    border-radius: 8px;
+    font-size: 13px;
+    background: #fff;
+    color: #333;
+}
+.result-count {
+    font-size: 13px;
+    color: #777;
+    margin-left: auto;
+}
+
+/* ===== 报价卡片适配长型号 ===== */
+.product-card { display: flex; flex-direction: column; }
+.product-image {
+    height: 74px;
+    font-size: 30px;
+    background: linear-gradient(135deg, #f8f9fc 0%, #e8ecf4 100%);
+}
+.product-info { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; }
+.product-name {
+    font-size: 15px;
+    line-height: 1.45;
+    word-break: break-word;
+    min-height: 44px;
+    margin-bottom: 8px;
+}
+.product-spec { font-size: 12px; margin-bottom: 8px; }
+.product-type { align-self: flex-start; }
+.product-price {
+    font-size: 22px;
+    color: #d81b34;
+    margin-top: auto;
+    margin-bottom: 10px;
+}
+.product-subsidy {
+    font-size: 11px;
+    color: #a80c24;
+    background: #fff1f3;
+    border: 1px solid #ffd0d7;
+    border-radius: 4px;
+    padding: 3px 6px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+.load-more-wrap { text-align: center; margin: 28px 0 10px; }
+.load-more-btn {
+    padding: 12px 40px;
+    border: none;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.load-more-btn:disabled { opacity: .5; cursor: default; }
+
+.empty-tip {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #888;
+    padding: 40px 0;
+}
+
+/* ===== 联系方式 ===== */
+.contact-card {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+.contact-card span {
+    display: block;
+    font-size: 12px;
+    color: #667eea;
+    margin-top: 6px;
+}
+.disclaimer {
+    margin-top: 22px;
+    font-size: 12px;
+    color: #888;
+    line-height: 1.7;
+    text-align: center;
+}
+.footer { padding-bottom: 84px; }
+
+/* ===== 固定联系条 ===== */
+.sticky-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    display: flex;
+    gap: 8px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,.97);
+    box-shadow: 0 -2px 12px rgba(0,0,0,.08);
+    z-index: 99;
+}
+.sticky-btn {
+    flex: 1;
+    text-align: center;
+    padding: 12px 0;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+.sticky-btn.call { background: #d81b34; color: #fff; }
+.sticky-btn.wx { background: #07c160; color: #fff; }
