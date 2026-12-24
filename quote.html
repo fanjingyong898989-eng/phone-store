@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>勇子科技 · 全店 1428 款完整报价单</title>
+<meta name="description" content="勇子科技全店 1428 款手机数码完整报价单，价格原样公开，本店可办理国家补贴，电话 13355044662，微信 271590876。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:#f4f6f9;color:#1c2434;line-height:1.5;padding-bottom:84px}
+.wrap{max-width:760px;margin:0 auto}
+header{background:linear-gradient(135deg,#16263f 0%,#243b5e 100%);color:#fff;padding:22px 16px 20px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand h1{font-size:24px;letter-spacing:2px;font-weight:800}
+.brand span{font-size:12px;color:#c9d6ea}
+.sub{margin-top:8px;font-size:13px;color:#e6edf8}
+.badge{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:6px 14px;border-radius:999px;background:#f4d48a;color:#3a2a08;font-size:13px;font-weight:700}
+.stats{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.stats span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:4px 10px;border-radius:6px;font-size:12px}
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e5e9f0;padding:10px 12px;box-shadow:0 2px 8px rgba(20,35,60,.05)}
+.bar input{width:100%;height:40px;border:1px solid #d8dfe9;border-radius:8px;padding:0 12px;font-size:15px;outline:none;background:#f8fafc}
+.bar input:focus{border-color:#2b4c80}
+.ctrls{display:flex;gap:8px;margin-top:8px}
+.ctrls select{flex:1;height:34px;border:1px solid #d8dfe9;border-radius:7px;background:#fff;color:#26334a;font-size:13px;padding:0 8px}
+.count{padding:12px 14px 6px;font-size:13px;color:#5b677b;font-weight:600;display:flex;justify-content:space-between}
+.count b{color:#16263f}
+table{width:100%;border-collapse:collapse;background:#fff;margin:0 12px;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(20,35,60,.05)}
+thead th{background:#eef2f8;color:#3a4b66;font-size:12px;font-weight:700;text-align:left;padding:10px 12px;position:sticky;top:104px;z-index:10}
+thead th:last-child{text-align:right}
+tbody td{padding:11px 12px;border-top:1px solid #eef1f6;font-size:13px;vertical-align:middle}
+tbody tr:nth-child(even){background:#fafbfd}
+.idx{color:#9aa6b8;width:42px;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11px;color:#3a5580;background:#eaf0fa;border-radius:4px;padding:2px 6px;margin-right:6px;white-space:nowrap}
+.name{color:#1c2434;word-break:break-all}
+.price{text-align:right;color:#c8102e;font-weight:800;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{padding:16px 14px 8px;font-size:12px;color:#7a8699;text-align:center;line-height:1.8}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid #e3e8f0;box-shadow:0 -2px 12px rgba(20,35,60,.08);padding:10px 12px;display:flex;gap:8px;max-width:760px;margin:0 auto}
+.foot a,.foot button{flex:1;height:42px;border-radius:8px;border:0;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.call{background:#16263f;color:#fff}
+.copy{background:#eaf0fa;color:#16263f}
+@media(max-width:400px){.brand h1{font-size:21px}tbody td{padding:10px 8px;font-size:12px}thead th{padding:9px 8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><h1>勇子科技</h1><span>专业手机商城 · 完整报价单</span></div>
+  <div class="sub">全部机型价格原样公开，加微信或到店问当天实价</div>
+  <div class="badge">本店可办理国家补贴 · 15% 立减最高 500 元</div>
+  <div class="stats">
+    <span>共 <b id="totalCount">1428</b> 款</span>
+    <span>报价日期 <b id="quoteDate">2026-12-23</b></span>
+    <span>单价 6000 元以内适用 · 以门店核验为准</span>
+  </div>
+</header>
+<div class="bar">
+  <input type="search" id="q" placeholder="搜索型号，如 Mate80 / iPhone / 256G" autocomplete="off">
+  <div class="ctrls">
+    <select id="brand"><option value="all">全部品牌</option></select>
+    <select id="sort"><option value="default">默认顺序</option><option value="asc">价格从低到高</option><option value="desc">价格从高到低</option></select>
+  </div>
+</div>
+<div class="count"><span>共 <b id="shownCount">1428</b> 款（全部展开）</span><span>单位：元</span></div>
+<table>
+  <thead><tr><th class="idx">#</th><th>型号 / 规格</th><th>价格</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<div class="note">本店可办理国家补贴，补贴资格与到手价以门店核验为准。<br>价格随行情变动，以当天实价为准 · 当面验机 · 以旧换新</div>
+</div>
+<div class="foot">
+  <a class="call" href="tel:13355044662">一键拨号 13355044662</a>
+  <button class="copy" type="button" id="copyBtn">复制微信 271590876</button>
+</div>
+<script src="data.js"></script>
+<script>
+(function(){
+  'use strict';
+  var DATA = typeof phoneData !== 'undefined' ? phoneData : [];
+  var tbody = document.getElementById('rows');
+  var q = document.getElementById('q'), brand = document.getElementById('brand'), sort = document.getElementById('sort');
+  var shownCount = document.getElementById('shownCount');
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function fmt(n){return '¥' + Number(n).toLocaleString('zh-CN');}
+  var groups = {};
+  DATA.forEach(function(p){groups[p.group]=(groups[p.group]||0)+1;});
+  Object.keys(groups).sort(function(a,b){return groups[b]-groups[a];}).forEach(function(g){
+    var o=document.createElement('option');o.value=g;o.textContent=g+' ('+groups[g]+')';brand.appendChild(o);
+  });
+  function render(){
+    var terms=(q.value||'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    var bg=brand.value;
+    var list=DATA.filter(function(p){
+      if(bg!=='all'&&p.group!==bg)return false;
+      if(terms.length){var hay=(p.name+' '+p.brand+' '+p.group).toLowerCase();for(var i=0;i<terms.length;i++)if(hay.indexOf(terms[i])<0)return false;}
+      return true;
+    });
+    if(sort.value==='asc')list.sort(function(a,b){return a.price-b.price;});
+    else if(sort.value==='desc')list.sort(function(a,b){return b.price-a.price;});
+    shownCount.textContent=list.length;
+    var out=[];
+    for(var i=0;i<list.length;i++){
+      var p=list[i];
+      out.push('<tr><td class="idx">'+(i+1)+'</td><td><span class="tag">'+esc(p.brand)+'</span><span class="name">'+esc(p.name)+'</span></td><td class="price">'+fmt(p.price)+'</td></tr>');
+    }
+    tbody.innerHTML=out.join('');
+  }
+  q.addEventListener('input',render);brand.addEventListener('change',render);sort.addEventListener('change',render);
+  document.getElementById('totalCount').textContent=DATA.length;
+  if(typeof quoteDate!=='undefined')document.getElementById('quoteDate').textContent=quoteDate;
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var w='271590876';
+    function fb(){var t=document.createElement('textarea');t.value=w;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);alert('已复制微信号 '+w);}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(w).then(function(){alert('已复制微信号 '+w);}).catch(fb);else fb();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
