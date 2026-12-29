@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>勇子科技 - 专业手机商城 · 全店可办国补</title>
-    <meta name="description" content="勇子科技手机报价单，全店 1428 款机型配件，本店可办理国家补贴，电话 13355044662，微信 271590876。">
+    <title>勇子科技 - 苹果与安卓全品类手机选购 · 报价单</title>
+    <meta name="description" content="勇子科技手机报价与选机咨询，苹果、华为、小米、荣耀、OPPO、vivo、三星等品牌，电话 13355044662，微信 271590876。">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="advisor.css">
 </head>
 <body>
     <!-- 顶部导航 -->
@@ -13,9 +14,11 @@
         <div class="container">
             <div class="logo">
                 <h1>勇子科技</h1>
-                <p>专业手机商城 · 报价单</p>
+                <p>苹果与安卓全品类手机销售 · 选购服务</p>
             </div>
             <ul class="nav-links">
+                <li><a href="#advisor">AI 选机顾问</a></li>
+                <li><a href="#lead-form">询价留资</a></li>
                 <li><a href="quote.html">完整报价单</a></li>
                 <li><a href="#contact">联系我们</a></li>
             </ul>
@@ -35,8 +38,40 @@
     <section id="home" class="hero">
         <div class="hero-content">
             <h2>品质手机 专业服务</h2>
-            <p>华为 · 苹果 · 荣耀 · OPPO · VIVO · 小米 · 三星 · 大疆　全店 <strong id="totalCount">1428</strong> 款</p>
-            <a class="cta-btn" href="quote.html">查看完整报价单（1428 款一页展开）</a>
+            <p>苹果 · 华为 · 荣耀 · OPPO · VIVO · 小米 · 三星 · 大疆　全店 <strong id="totalCount">1428</strong> 款</p>
+            <div class="hero-actions">
+                <a class="cta-btn" href="#advisor">AI 选机咨询</a>
+                <a class="cta-btn secondary" href="#lead-form">留下需求询价</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI 选机顾问 -->
+    <section id="advisor" class="advisor-section">
+        <div class="container">
+            <div class="section-heading">
+                <h2>勇子科技 AI 选机顾问</h2>
+                <p>按预算、品牌偏好和使用需求，从报价单现有机型中筛选；不虚构库存、成色、保修或售后承诺。</p>
+            </div>
+
+            <div class="advisor-card">
+                <div class="advisor-chat" id="advisorMessages" aria-live="polite"></div>
+                <div class="advisor-actions" id="advisorQuickActions"></div>
+                <div class="advisor-input-row">
+                    <input type="text" id="advisorInput" placeholder="可补充机型、容量或用途，例如：拍照、备用机、256G">
+                    <button type="button" class="submit-btn" id="advisorSendBtn">发送</button>
+                </div>
+                <p class="advisor-note">当前为本地规则推荐，未接入大模型 API；报价日期见机型卡片，实时价格、库存、成色和维修情况需电话或微信人工核实。</p>
+            </div>
+
+            <div class="advisor-results">
+                <h3>机型候选（来自现有报价数据，非销量排名）</h3>
+                <div class="recommend-grid" id="recommendGrid"></div>
+                <div class="compare-panel" id="comparePanel">
+                    <h3>机型对比（最多 3 款）</h3>
+                    <div id="compareBody" class="compare-empty">尚未加入对比机型。</div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -75,6 +110,48 @@
         </div>
     </section>
 
+    <!-- 客户询价表单 -->
+    <section id="lead-form" class="lead-section">
+        <div class="container">
+            <div class="section-heading">
+                <h2>留下需求 · 获取最新报价</h2>
+                <p>填写预算、意向机型和使用需求；提交后可电话或微信联系门店确认当天实价。</p>
+            </div>
+            <form class="lead-form" id="leadForm" novalidate>
+                <div class="form-grid">
+                    <label>称呼（可选）
+                        <input type="text" name="name" id="leadName" placeholder="例如：范先生">
+                    </label>
+                    <label>手机号（必填）
+                        <input type="tel" name="phone" id="leadPhone" placeholder="11 位手机号码" inputmode="numeric">
+                    </label>
+                    <label>意向机型（可选）
+                        <input type="text" name="model" id="leadModel" placeholder="可从推荐机型复制型号">
+                    </label>
+                    <label>预算（可选）
+                        <select name="budget" id="leadBudget">
+                            <option value="">未确定</option>
+                            <option value="1000元以下">1000 元以下</option>
+                            <option value="1000-1999">1000–1999 元</option>
+                            <option value="2000-2999">2000–2999 元</option>
+                            <option value="3000-3999">3000–3999 元</option>
+                            <option value="4000元以上">4000 元以上</option>
+                        </select>
+                    </label>
+                </div>
+                <label>使用需求（可选）
+                    <textarea name="need" id="leadNeed" rows="4" placeholder="例如：日常使用、拍照、游戏、备用机、容量偏好等"></textarea>
+                </label>
+                <p class="lead-privacy" id="leadPrivacyNote">线索当前保存在本机浏览器，用于本次询价跟进；网站尚未接入后端数据库，清理浏览器站点数据可能删除本机记录。页面不存储任何 API Key。</p>
+                <div class="lead-actions">
+                    <button type="submit" class="submit-btn">提交询价需求</button>
+                    <button type="button" class="secondary-btn" id="exportLeadsBtn">导出线索 CSV</button>
+                </div>
+                <p class="lead-status" id="leadStatus" role="status"></p>
+            </form>
+        </div>
+    </section>
+
     <!-- 联系我们 -->
     <section id="contact" class="contact-section">
         <div class="container">
@@ -101,7 +178,7 @@
     </section>
 
     <footer class="footer">
-        <p>&copy; 2026 勇子科技 | 专业手机商城 | 报价更新 2026-12-23</p>
+        <p>&copy; 2026 勇子科技 | 苹果与安卓全品类手机销售 | 报价更新 2026-12-23</p>
     </footer>
 
     <!-- 手机端固定联系条 -->
@@ -111,6 +188,8 @@
     </div>
 
     <script src="data.js"></script>
+    <script src="advisor.js"></script>
+    <script src="leads.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
