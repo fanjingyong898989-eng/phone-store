@@ -33,6 +33,12 @@
         return group === brand;
     }
 
+    var NON_PHONE_PATTERN = /笔记本|MacBook|iPad|平板|大疆|无人机|相机/i;
+
+    function isPhoneProduct(product) {
+        return !NON_PHONE_PATTERN.test(product.name || '');
+    }
+
     function scoreProduct(product, options) {
         var score = 0;
         var name = product.name || '';
@@ -46,7 +52,7 @@
         var budget = getBudgetRange(options.budget);
         return data
             .filter(function (p) {
-                return p.price >= budget.min && p.price <= budget.max && brandMatches(p.group, options.brand);
+                return isPhoneProduct(p) && p.price >= budget.min && p.price <= budget.max && brandMatches(p.group, options.brand);
             })
             .map(function (p) {
                 return { product: p, score: scoreProduct(p, options) };
@@ -77,7 +83,8 @@
         USE_OPTIONS: USE_OPTIONS,
         matchProducts: matchProducts,
         compareProducts: compareProducts,
-        getBudgetRange: getBudgetRange
+        getBudgetRange: getBudgetRange,
+        isPhoneProduct: isPhoneProduct
     };
 
     global.YongziAdvisor = Advisor;
@@ -187,6 +194,12 @@
         }
 
         function renderRecommendations(results) {
+            var advisorContext = {
+                budget: state.budget,
+                brand: state.brand,
+                use: state.use,
+                candidates: results.map(function (p) { return p.name; })
+            };
             recommendGrid.innerHTML = '';
             results.forEach(function (p) {
                 var card = document.createElement('div');
@@ -198,12 +211,15 @@
                     '<div class="recommend-note">报价日期：' + (typeof quoteDate !== 'undefined' ? quoteDate : '以页面标注为准') + '；未标注库存、成色、电池与保修。</div>' +
                     '<div class="recommend-actions">' +
                     '<button type="button" class="mini-btn compare-btn">加入对比</button>' +
-                    '<button type="button" class="mini-btn lead-btn">填入询价</button>' +
+                    '<button type="button" class="mini-btn lead-btn">咨询这款</button>' +
                     '</div>';
 
                 card.querySelector('.compare-btn').addEventListener('click', function () { addToCompare(p); });
                 card.querySelector('.lead-btn').addEventListener('click', function () {
-                    if (global.YongziLeads) global.YongziLeads.prefillModel(p.name);
+                    if (global.YongziLeads) {
+                        global.YongziLeads.prefillModel(p.name);
+                        global.YongziLeads.prefillAdvisorContext(advisorContext);
+                    }
                     var leadForm = document.getElementById('lead-form');
                     if (leadForm) leadForm.scrollIntoView({ behavior: 'smooth' });
                 });
@@ -277,7 +293,7 @@
             parseFreeText(text);
 
             var keywordResults = data.filter(function (p) {
-                return p.name.toLowerCase().indexOf(text.toLowerCase()) >= 0 || p.brand.toLowerCase().indexOf(text.toLowerCase()) >= 0;
+                return isPhoneProduct(p) && (p.name.toLowerCase().indexOf(text.toLowerCase()) >= 0 || p.brand.toLowerCase().indexOf(text.toLowerCase()) >= 0);
             }).slice(0, 6);
 
             if (currentStep() !== 'done') {
@@ -301,6 +317,6 @@
         addMessage('您好，我是勇子科技 AI 选机顾问。请先选择预算，我会从现有报价单里筛选真实机型。', 'bot');
         renderQuickActions();
         renderCompare();
-        renderRecommendations(data.slice(0, 6));
+        renderRecommendations(data.filter(isPhoneProduct).slice(0, 6));
     });
 })(typeof window !== 'undefined' ? window : globalThis);
