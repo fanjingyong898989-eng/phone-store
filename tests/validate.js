@@ -44,6 +44,11 @@ assert.ok(index.includes('leads.js'), '首页缺少线索脚本引用');
 const secretPattern = /(sk-[A-Za-z0-9]{10,}|api[_-]?key\s*[:=]\s*['"][^'"]+|secret\s*[:=]\s*['"][^'"]+)/i;
 assert.ok(!secretPattern.test(index + advisor + leads + script), '前端代码中发现疑似 API Key 或密钥');
 
+global.localStorage = {
+    getItem: () => null,
+    setItem: () => true
+};
+
 const Advisor = require(path.join(root, 'advisor.js'));
 const results = Advisor.matchProducts(phoneData, { budget: '2000-2999', brand: '苹果', use: '日常使用' });
 assert.ok(Array.isArray(results), '推荐结果应为数组');
@@ -52,10 +57,33 @@ results.forEach((p) => {
     assert.ok(p.price >= 2000 && p.price <= 2999, '预算筛选结果价格越界');
 });
 
+const broadResults = Advisor.matchProducts(phoneData, {});
+assert.ok(broadResults.every((p) => Advisor.isPhoneProduct(p)), '顾问推荐结果不得包含笔记本、平板、相机或无人机');
+
+const excludedRecords = phoneData.filter((p) => !Advisor.isPhoneProduct(p));
+assert.ok(excludedRecords.length > 0, '数据中应存在需要排除的非手机记录');
+
 const Leads = require(path.join(root, 'leads.js'));
 const invalid = Leads.addLead({ phone: '12345678901', name: '测试' });
 assert.strictEqual(invalid.ok, false, '错误手机号应校验失败');
-assert.ok(Leads.toCSV([]).includes('手机号'), 'CSV 表头应包含手机号');
+
+const wechatLead = Leads.addLead({
+    contact: 'wx_yongzi123',
+    name: '测试',
+    brand: '苹果',
+    use: '拍照影像',
+    candidates: '测试机型 A；测试机型 B'
+});
+assert.ok(wechatLead.ok, '微信号联系方式应允许保存');
+assert.strictEqual(wechatLead.lead.contactType, '微信/其他', '微信号应识别为微信/其他联系方式');
+assert.strictEqual(wechatLead.lead.brand, '苹果', '线索应保存品牌偏好');
+assert.strictEqual(wechatLead.lead.use, '拍照影像', '线索应保存用途');
+assert.strictEqual(wechatLead.lead.candidates, '测试机型 A；测试机型 B', '线索应保存候选机型');
+
+const csv = Leads.toCSV([wechatLead.lead]);
+['联系方式', '联系类型', '品牌偏好', '使用用途', '候选机型'].forEach((header) => {
+    assert.ok(csv.includes(header), 'CSV 表头应包含 ' + header);
+});
 
 const compareRows = Advisor.compareProducts(results.slice(0, 3));
 assert.ok(compareRows.length <= 3, '对比最多 3 款');

@@ -210,6 +210,12 @@
     font-family: inherit;
     background: #fff;
 }
+.lead-form input[type="hidden"],
+.lead-form textarea[hidden] {
+    display: none;
+    padding: 0;
+    border: 0;
+}
 .lead-privacy {
     font-size: 12px;
     color: #888;
