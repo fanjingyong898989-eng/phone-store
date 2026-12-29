@@ -31,6 +31,12 @@ const leads = read('leads.js');
     assert.ok(fs.existsSync(path.join(root, file)), `缺少文件 ${file}`);
 });
 
+const qrImage = index.match(/<img[^>]+src="([^"]+)"/);
+assert.ok(qrImage, '首页缺少微信二维码图片');
+if (!/^https?:\/\//.test(qrImage[1])) {
+    assert.ok(fs.existsSync(path.join(root, qrImage[1])), '微信二维码图片文件不存在');
+}
+
 assert.ok(index.includes('13355044662'), '首页缺少电话');
 assert.ok(index.includes('271590876'), '首页缺少微信');
 assert.ok(script.includes('13355044662'), '脚本缺少电话常量');

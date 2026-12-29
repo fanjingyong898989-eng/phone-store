@@ -453,6 +453,51 @@ body {
     font-weight: bold;
 }
 
+.wechat-qr-card {
+    max-width: 560px;
+    margin: 0 auto 40px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    background: #f8f9fa;
+    border: 1px solid #eceef6;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.wechat-qr-img {
+    width: 180px;
+    height: auto;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    flex: 0 0 auto;
+}
+
+.wechat-qr-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: #1a1a2e;
+}
+
+.wechat-qr-copy strong {
+    font-size: 18px;
+}
+
+.wechat-qr-copy span {
+    font-size: 15px;
+    font-weight: bold;
+    color: #667eea;
+}
+
+.wechat-qr-copy p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #666;
+}
+
 /* 在线留言表单 */
 .message-form {
     max-width: 600px;
@@ -548,6 +593,16 @@ body {
 
     .contact-info {
         grid-template-columns: 1fr;
+    }
+
+    .wechat-qr-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .wechat-qr-img {
+        width: 150px;
     }
 
     .filter-buttons {
