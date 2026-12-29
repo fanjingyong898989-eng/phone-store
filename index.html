@@ -114,35 +114,25 @@
     <section id="lead-form" class="lead-section">
         <div class="container">
             <div class="section-heading">
-                <h2>留下需求 · 获取最新报价</h2>
-                <p>填写预算、意向机型和使用需求；提交后可电话或微信联系门店确认当天实价。</p>
+                <h2>留下称呼和联系方式 · 获取报价</h2>
+                <p>只需填写称呼和电话或微信号；预算、用途和候选机型会由选机顾问自动带入记录。</p>
             </div>
             <form class="lead-form" id="leadForm" novalidate>
-                <div class="form-grid">
+                <div class="form-grid minimal-lead-grid">
                     <label>称呼（可选）
                         <input type="text" name="name" id="leadName" placeholder="例如：范先生">
                     </label>
-                    <label>手机号（必填）
-                        <input type="tel" name="phone" id="leadPhone" placeholder="11 位手机号码" inputmode="numeric">
-                    </label>
-                    <label>意向机型（可选）
-                        <input type="text" name="model" id="leadModel" placeholder="可从推荐机型复制型号">
-                    </label>
-                    <label>预算（可选）
-                        <select name="budget" id="leadBudget">
-                            <option value="">未确定</option>
-                            <option value="1000元以下">1000 元以下</option>
-                            <option value="1000-1999">1000–1999 元</option>
-                            <option value="2000-2999">2000–2999 元</option>
-                            <option value="3000-3999">3000–3999 元</option>
-                            <option value="4000元以上">4000 元以上</option>
-                        </select>
+                    <label>联系方式（电话或微信，必填）
+                        <input type="text" name="contact" id="leadPhone" placeholder="手机号或微信号" required>
                     </label>
                 </div>
-                <label>使用需求（可选）
-                    <textarea name="need" id="leadNeed" rows="4" placeholder="例如：日常使用、拍照、游戏、备用机、容量偏好等"></textarea>
-                </label>
-                <p class="lead-privacy" id="leadPrivacyNote">线索当前保存在本机浏览器，用于本次询价跟进；网站尚未接入后端数据库，清理浏览器站点数据可能删除本机记录。页面不存储任何 API Key。</p>
+                <input type="hidden" id="leadModel">
+                <input type="hidden" id="leadBudget">
+                <input type="hidden" id="leadBrand">
+                <input type="hidden" id="leadUse">
+                <input type="hidden" id="leadCandidates">
+                <textarea hidden id="leadNeed"></textarea>
+                <p class="lead-privacy" id="leadPrivacyNote">线索当前保存在本机浏览器，用于本次询价跟进；预算、品牌、用途和候选机型由顾问自动带入。网站尚未接入后端数据库，清理浏览器站点数据可能删除本机记录。页面不存储任何 API Key。</p>
                 <div class="lead-actions">
                     <button type="submit" class="submit-btn">提交询价需求</button>
                     <button type="button" class="secondary-btn" id="exportLeadsBtn">导出线索 CSV</button>
